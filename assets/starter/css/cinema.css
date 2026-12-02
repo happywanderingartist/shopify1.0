@@ -75,7 +75,7 @@
   background: linear-gradient(180deg, rgba(41, 41, 25, .78) 0%, rgba(41, 41, 25, 0) 100%);
 }
 .cine-nav__veil--light {
-  background: linear-gradient(180deg, rgba(247, 247, 238, .88) 0%, rgba(247, 247, 238, 0) 100%);
+  background: linear-gradient(180deg, rgba(220, 220, 208, .85) 0%, rgba(220, 220, 208, 0) 100%);
 }
 html[data-nav-theme="dark"] .cine-nav__veil--dark,
 html[data-nav-theme="light"] .cine-nav__veil--light { opacity: .75; }

@@ -1,12 +1,13 @@
 /* =====================================================================
- * 零点击纯视觉自主演出编导（ambient-director.js · V3.3 默认全程静音）
+ * 零点击纯视觉自主演出编导（ambient-director.js · V3.5 默认全程静音）
  * ---------------------------------------------------------------------
  * 规范出处：references/04-motion-and-stage3d.md §4.5
  * 职责：
  *   EditionsSceneDirector：零点击纯视觉自主演出循环编导
- *   - 无需用户点击按钮，按 5.2–6.0s 节拍自动交替触发「环境动态」与「主体动作」
+ *   - 严守 V3.5「3s arrival + 7s stillness」节拍：待 3s 开场抵达落定后（默认 3400ms），
+ *     以 6–8s（默认 7000ms）低频克制长呼吸间隔交替触发有物理因果的微动链路
  *   - 尊重 prefers-reduced-motion 与页面后台隐藏（document.hidden）
- *   - V3.3 铁律：彻底移除旧版 Web Audio 振荡器合成背景音，全站默认全程静音
+ *   - V3.3/V3.5 铁律：彻底移除旧版 Web Audio 振荡器合成背景音，全站默认全程静音
  * ===================================================================== */
 (function () {
   "use strict";
@@ -16,8 +17,8 @@
 
   function EditionsSceneDirector(options) {
     var opts = options || {};
-    var intervalMs = Number(opts.intervalMs || 5600);
-    var firstDelayMs = Number(opts.firstDelayMs || 1800);
+    var intervalMs = Number(opts.intervalMs || 7000);
+    var firstDelayMs = Number(opts.firstDelayMs || 3400);
     var onAmbient = typeof opts.onAmbient === "function" ? opts.onAmbient : function () {};
     var onAction = typeof opts.onAction === "function" ? opts.onAction : function () {};
 

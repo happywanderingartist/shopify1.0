@@ -9,9 +9,9 @@
 html, body { margin: 0; padding: 0; width: 100%; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 60px; }
 body {
-  background-color: var(--c-page-bg);
+  background-color: var(--c-black);
   font-family: var(--f-fallback);
-  color: var(--c-ink);
+  color: var(--c-paper);
   transition: color var(--t-body) var(--e-in-out),
               background-color var(--t-body) var(--e-in-out);
   -webkit-font-smoothing: antialiased;
@@ -25,7 +25,7 @@ img, svg, video { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 1px solid var(--c-focus); outline-offset: -1px; }
 
-/* 主题状态：由 motion.js 依据当前章节写 html[data-nav-theme]（C-09 默认灰绿主底 #dcded1） */
+/* 主题状态：默认暗底 #000000，由 motion.js 依据当前章节写 html[data-nav-theme="light"] 覆写为阅读区灰绿主底 #dcdcd0（V3.5 / C-09） */
 html[data-nav-theme="dark"] body { background-color: var(--c-black); color: var(--c-paper); }
 html[data-nav-theme="light"] body { background-color: var(--c-page-bg); color: var(--c-ink); }
 html[data-title-theme="light"] .site-title,
@@ -186,7 +186,7 @@ html[data-sidebar-theme="light"] .side-nav__rule { background-image: linear-grad
 html[data-nav-theme="light"] .toc-card {
   color: var(--c-ink);
   border-color: var(--c-grey-mid);
-  background: rgba(220, 222, 209, .78);
+  background: rgba(220, 220, 208, .78);
 }
 /* 启用 data-toc-dock 时：首屏静止态隐藏左侧栏、显示中央目录卡；滚过 100px 互换解锁 */
 html[data-toc-dock="card"] .side-nav {

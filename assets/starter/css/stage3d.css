@@ -218,8 +218,8 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1.5px solid var(--c-magenta);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--c-magenta) 45%, transparent);
+  border: 1.5px solid var(--c-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--c-accent) 45%, transparent);
   opacity: 0;
   transition: opacity .28s ease, transform .28s ease;
   pointer-events: none;
@@ -233,7 +233,7 @@
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 1px solid var(--c-magenta);
+  border: 1px solid var(--c-accent);
   opacity: 0;
   transform: scale(.9);
   pointer-events: none;

@@ -1,8 +1,8 @@
 {
   "name": "shopify-editions-design-system",
   "private": true,
-  "version": "3.3.0",
-  "description": "Shopify Editions Winter 2026 Design System V3.3 — pure Markdown skill repository, 4/5-plane offline starter, and 7-guard static verifier",
+  "version": "4.3.0",
+  "description": "Shopify Editions Winter 2026 Design System V4.3 — scroll-scrubbed master timeline, CC0 museum/3D/motion asset libraries, story-first theatrical acts, and 9-site inspiration retrieval",
   "scripts": {
     "dev": "PORT=3000 node demo-mona-lisa/serve.mjs",
     "start": "PORT=3000 node demo-mona-lisa/serve.mjs",

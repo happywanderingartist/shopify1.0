@@ -2,6 +2,10 @@
 
 本手册负责让已经对味的视觉页面「按 Shopify Editions 的单相机与时间轴逻辑动起来」。所有原站帧级实测与 `13` 场景状态机真相以 `references/01-overturns-and-truth.md` 为准；CSS 缓动原始曲线与色值令牌归属 `references/02-design-tokens.md`；通用 GSAP 语法（补间参数、时间轴位置语法、ScrollTrigger 通用选项）交给本机 `gsap-*` 技能（分工见 `references/06-extraction-and-skills-wiring.md`），本手册只写 Shopify 专属的镜头架构、重参数化数值、钩子契约与防打架铁律 `← motion-playbook.md §0, gsap-library.md §8`。
 
+> **V4.0 引擎边界声明（原站线上栈 vs 离线 Starter）**：
+> - **Shopify 原站线上零 GSAP / ScrollTrigger**（`Background-JsEE51pP.js` / `Butterflies-vsaTbGIi.js` / `Effects-Bz8PV0_6.js` / `CheckoutScene-C2RVyGM_.js` 实测）：原站使用 **Lenis**（`duration: 1`, 指数缓出 `1.001 - 2^(-10t)`）+ **Theatre.js**（`sequence.position` 滚动映射；Hero `100ms` 延迟、`5000ms` `(1-(1-t)^3)` 开场推镜）+ **Anime.js v4.3.6**（命令式微交互，如 Checkout 毛线帽悬停 `300ms outQuad` / `200ms inQuad`）+ R3F PMREM IBL（`studio_small_09_1k.pmrem.ktx2`）+ Ping-Pong 双 `HalfFloatType` RenderTarget + `CrossFade`（`tMudNormal` + `tNoise` + `fwidth`）/ `Overlay` / `InvertedSobel`（`#FEFEEF`）/ `Bloom`（`luminanceThreshold: 1`）/ `SMAA` + `PopupChannel`（`0.15` 滚轮透传）。
+> - **本库 `assets/starter/` 离线复刻引擎**：为实现零外链、零构建、断网单文件即开，starter 保留本地离线 **GSAP `3.15.1`**（`472 KB` 全量 `25` 插件）等效复现上述镜头与滚动节拍。
+
 ---
 
 ## 一 镜头系统边界：五套脚本怎么选、怎么不打架
@@ -84,9 +88,9 @@ $$M = \frac{1000}{1000 - (Z_{\text{cam}} + Z_{\text{layer}})}$$
 
 ---
 
-## 三 首屏自动序列与滚动交接（工程实现）
+## 三 首屏自动序列与滚动交接（`3s` 入场 + `7s` 静帧纪律与工程实现）
 
-首屏不是等人滚动才动的静帧，而是加载即播的 `10` 秒自动时间轴。**时间轴各时刻的原站实测数据与重参数化刻度见 `references/01-overturns-and-truth.md §二 #11` 与 `§四`，本节不再重抄关键帧表，只写 `hero-intro.js` 的工程落地、锁机制与故障兜底** `← audit/v3/01-conflict-rulings.md C-14`。
+首屏不是等人滚动才动的静帧，更**绝不是永不停歇的杂乱循环动画**；它是严格遵循原站 `HeroScene.theatre-project-state.json` 的 **`3s arrival + 7s stillness`（3 秒入场抵达 + 7 秒凝神静帧）** `10` 秒自动时间轴——全部爆发与大位移在 `0.00s–3.03s` 内一气呵成完成，`3.03s–10.00s` 整整 `7` 秒归于沉静定格（灯光零关键帧，仅保留极克制的微呼吸与鼠标阻尼视差）。**严禁在画面四角或背景空白区挂多件无物理归属的小道具做永动循环漂浮（perpetual multi-corner floating loops）**，否则会把高级博物馆油画瞬间降级成廉价广告贴纸屏保 `← 01 §四 #2, V3.5`。**时间轴各时刻的原站实测数据与重参数化刻度见 `references/01-overturns-and-truth.md §二 #11` 与 `§四`，本节不再重抄关键帧表，只写 `hero-intro.js` 的工程落地、锁机制与故障兜底** `← audit/v3/01-conflict-rulings.md C-14`。
 
 ### 3.1 代理对象幂等架构（`hero-intro.js`）
 
@@ -189,17 +193,20 @@ function apply() {
      - **阶段 6 · 双脚舒展接板回落（Catch）**：滑板完成翻滚摆平瞬间，双脚下探回落稳稳踩住板面，进入柔和缓冲呼吸。
 3. **衣袍飘动只驱动下摆与宽袖外缘**：宽袍鼓风波动只在腰线以下与宽袖外沿加权叠加，绝不侵入面部五官与双肩包硬质结构。
 
-### 4.5 零点击纯视觉自演总控、默认全程静音铁律与隐形热点纪律（V3.3 修订）
+### 4.5 `3s` 入场 + `7s` 静帧纪律、零点击纯视觉自演总控、默认全程静音铁律与隐形热点纪律（V3.5 修订）
 
-1. **零点击纯视觉自动连续演出（`ambient-director.js` 范式）**：
-   - 严禁做成「不点按钮就永远死寂」的页面。开场推镜爆发后，纯视觉场景总控（`EditionsSceneDirector`）应按 `5–6s` 节拍自动交替演出两条因果链（手动点击控件可随时插播切换），且后台切屏（`document.hidden`）与 `prefers-reduced-motion` 自动暂停：
-     - **环境→人因果链（微风穿廊）**：远山冷雾加速（`0.00s`）→ 中景树枝迎风倾曳（`+0.35s`）→ 人物外沿薄纱轻颤与前景古书微晃（`+0.70s`）→ 人物自然侧头望向远景、轻闭眼舒心微笑（`+0.90s`）。
-     - **人→物→境因果链（操作互动）**：人物低头看设备（`0.00s`）→ 手部实拧旋钮并触发视觉光晕反馈（`+0.28s`）→ 屏幕波形跃动与冷光尘轻扬（`+0.32s`）→ 人物抬眼望向观者微笑（`+0.84s`）。
-2. **默认全程静音铁律（V3.3 彻底推翻旧离线合成声场规则）**：
+1. **`3s arrival + 7s stillness` 动效克制铁律（严禁多角无主道具永动漂浮 · V3.5 新增）**：
+   - 原站 13 个场景状态机实测表明，Shopify Editions 的高级电影感来自「**短促有力的抵达（`0–3.03s`）+ 长达 `7` 秒的凝神静帧与极微幅活体存在感**」，绝非满屏不停上下浮动的游乐场。
+   - **硬禁止**：严禁在画面四角、天穹或空白通道挂任何无物理归属的零碎道具（贴纸、卡片、杯子、耳机、书页等）做永动正弦漂浮、自转或来回游荡循环（`perpetual multi-corner floating loops on unowned props`）；画面内仅允许具备物理归属的 `0–3` 件道具随主体因果轻动，镜头静息段仅保持 `z: 10 ↔ 16` 的极缓呼吸与 `±0.65%` 胸腔微起伏、`±0.7–2.1px` 外沿薄纱轻颤。
+2. **零点击纯视觉自动连续演出（`ambient-director.js` 范式）**：
+   - 在严守 `3s arrival + 7s stillness` 克制节拍的前提下，开场推镜抵达落定后，纯视觉场景总控（`EditionsSceneDirector`）应以低频克制节拍（`6–8s` 长呼吸间隔，非高频跳动）交替演出有物理因果的微动链路（手动点击控件可随时插播切换），且后台切屏（`document.hidden`）与 `prefers-reduced-motion` 自动暂停：
+     - **环境→人因果链（微风穿廊）**：远山冷雾缓动（`0.00s`）→ 中景树枝迎风微曳（`+0.35s`）→ 人物外沿薄纱轻颤（`+0.70s`）→ 人物自然侧头望向远景、轻闭眼舒心微笑（`+0.90s`）。
+     - **人→物→境因果链（操作互动）**：人物低头看设备（`0.00s`）→ 手部实拧旋钮并触发视觉光晕反馈（`+0.28s`）→ 屏幕波形跃动与克制冷光尘轻扬（`+0.32s`）→ 人物抬眼望向观者微笑（`+0.84s`）。
+3. **默认全程静音铁律（V3.3 彻底推翻旧离线合成声场规则）**：
    - **全库默认全程静音，严禁再用 Web Audio API 振荡器（`createOscillator`）或粉红噪声合成持续背景底噪，严禁挂出 `[data-sound-toggle]` 开关**。
    - **推翻原因**：实机试听证实，纯振荡器合成的 `432 Hz` 长音与滤波底噪在真实耳机/外放中听感类似**耳鸣嗡嗡叫**，直接拉低高端社论页面的静谧质感；`scripts/verify.mjs` 硬拦截 7 已将其列为红线拦截。若未来具体项目经用户**明确要求**加入真实音频，仅允许加载用户指定的本地实录轻音轨且默认静音、必须由用户主动点击开启。
-3. **绘画道具上的交互热区常态隐形纪律**：
-   - 凡叠放在油画自带发光道具（如洋红光环旋钮）上的可点击热区（`.stage3d__hotspot`），其边框环常态必须设 `opacity: 0`，仅在 `:hover` 或 `:focus-visible` 时柔和浮现，彻底杜绝常态下与画面自带光环叠成「双层错位椭圆」的穿帮。
+4. **绘画道具上的交互热区常态隐形纪律**：
+   - 凡叠放在油画自带发光道具上的可点击热区（`.stage3d__hotspot`），其边框环常态必须设 `opacity: 0`，仅在 `:hover` 或 `:focus-visible` 时以 `var(--c-accent)` 柔和浮现，彻底杜绝常态下与画面自带光环叠成「双层错位椭圆」的穿帮。
 
 ### 4.6 原生 WebGL 着色器、多 Pass 与跨视口自适应防坑规范（V3.3 新增）
 
@@ -256,14 +263,14 @@ function apply() {
 
 ### 6.1 动效库体积预算口径（全库唯一裁决）
 
-- **采用口径：全量离线打包 `25` 个 GSAP `3.15.1` 插件（本地 `assets/starter/vendor/gsap/`，`472 KB`），零外链开箱即用** `← motion-playbook.md §6, gsap-library.md §6`。
+- **采用口径：离线 Starter 全量打包 `25` 个 GSAP `3.15.1` 插件（本地 `assets/starter/vendor/gsap/`，`472 KB`），零外链开箱即用** `← motion-playbook.md §6, gsap-library.md §6`。注：Shopify 原站线上实际使用 Lenis + Theatre.js + Anime.js v4.3.6（零 GSAP/ScrollTrigger），若构建全栈 React/R3F 工程可直接沿用原站 Lenis + Theatre.js + Anime.js 管线 `← 01 §四 #4`。
 - **理由**：1) `verify.mjs` 严禁一切 `http(s)://` 外链，GSAP 自 `3.13` 被 Webflow 收购后全插件免费，本地预置 `25` 个文件让创作者无需构建器即可随时调用 `SplitText / DrawSVGPlugin / Flip / CustomEase`；2) HTML 页面仍只按需加载 `<script>`（基础页仅载 `gsap.min.js + ScrollTrigger.min.js`），其余插件不占首屏请求，仅增约 `410 KB` 磁盘占用，换来断网全闭环 `← gsap-library.md §5, §7`。
 
-### 6.2 动效交付前硬检查清单（V3.3 更新）
+### 6.2 动效交付前硬检查清单（V3.5 更新）
 
 1. `node scripts/verify.mjs <目标目录>` 七重硬拦截全绿：零外联（全介质）、零视频、JS 语法正确、真 RGBA 分层图与零 `_qa_*` 残留、舞台多层且自运行、**默认全程静音（零振荡器合成音与废弃声音开关）** `← 05 §六`。
 2. `stage3d` 首屏背景图用 `.stage3d__img`（禁挂 `.hero__img`），`cinematic.js` 已跳过推镜 `← C-15`。
-3. 加载即自动推镜并转入纯视觉持续呼吸/场景轮演（无需点击按钮即有动作、全程静音无嗡鸣），首次滚动即交还相机控制权 `← C-14, V3.3`。
+3. 严守 **`3s arrival + 7s stillness`** 节拍：加载即自动推镜并在 `3.03s` 内落定，随后转入长达 `7s` 的沉静凝神呼吸与极克制因果微动（全程静音无嗡鸣，**严禁在画面四角挂无物理归属道具做永动循环漂浮**），首次滚动即交还相机控制权 `← C-14, V3.5`。
 4. 4 层标准（`-240 / 0 / +40 / +90px`）或 5 层剧场（`-260 / -165 / -75 / 0 / +42 & +82px`）深度正确，已删 `.stage3d__tone`，落地带柔焦冷暗接触影，无整身气球漂浮 `← C-01, C-13, V3.1`。
 5. 若含活体人物微动或动态网格蒙皮：头颈刚体保护区零扭曲、动作符合真实运动力学且开场脚板接触、丝纱仅最外沿 `±0.7–2.1px` 轻拂（禁实心头发乱甩）、活动手部通过 200% 实景复查且袖口包覆无裂缝、道具热区常态 `opacity: 0` 无双层光环 `← V3.1, V3.3`。
 6. 若含原生 WebGL 舞台：细边放片元逐像素算、着色器声明精度且多 Pass 清理属性、容器锁 `100svh / max-height: 100vh` 配 `ResizeObserver` 逐帧尺寸守卫、动态 SVG 读 `namespaceURI` 零硬编码外链 `← V3.3`。
@@ -296,3 +303,24 @@ function apply() {
 | 手势拖拽（3） | `Observer` / `Draggable` / `InertiaPlugin` | 滚轮触摸切章（★★）/ 拖拽（★）/ 惯性抛掷（★） |
 | 物理（2） | `Physics2DPlugin` / `PhysicsPropsPlugin` | 二维重力抛射（★）/ 任意属性加速度衰减（★） |
 | 渲染调试（3） | `PixiPlugin` / `EaselPlugin` / `GSDevTools` | PixiJS 补间 / EaselJS 补间 / 可视化时间轴调试器（仅开发期） |
+
+---
+
+## 八 滚轮即电影播放头：全局统一时间轴（Scroll-Scrubbed Master Timeline · V4.3）
+
+Shopify Editions 最标志性的「鼠标一滚，云朵、人物、字体、物品与镜头全部同步变化」效果，本质不是多个独立动画各自触发，而是**把滚轮进度 `p ∈ [0, 1]` 直接当成电影时间轴的播放头（Scrubber）**，由以下 **4 个核心拼图** 共同构成：
+
+1. **拼图 1 · 钉死画面的 `Sticky` 滚动轨道（不让页面直接滚走）**：
+   - 外层套一个 `height: 300vh`（`250vh–350vh`）的滚动轨道（`position: relative`），里面的舞台设成 `position: sticky; top: 0; height: 100vh;`。往下滚鼠标时画面原地被“钉”在屏幕上，把 3 屏滚动距离变成一条时间轴；等 `100%` 演完再顺势切到下一幕。
+   - **防 `sticky` 失效铁律**：外层祖先（`.page` / `.main` / `.section`）必须用 `overflow: clip`（严禁 `overflow: hidden`）；且**不要在 `sticky` 舞台自身加 `overflow: hidden`**，否则会裁掉 `.hero__media` 向左侧 `13.9%` 导航栏延伸的负边距全幅背景。
+2. **拼图 2 · 滚轮惯性阻尼（Lenis / 线性插值）**：
+   - 鼠标滚轮是一格一格跳的，直接绑动画会卡顿。必须用 Lenis 或连续阻尼（`当前进度 += (目标进度 - 当前进度) * 0.08`，或 GSAP `scrub: 0.75`）把生硬的滚轮变成丝滑的胶片推进感。
+3. **拼图 3 · 所有元素绑在同一条时间轴（`p ∈ [0, 1]` 同步编排）**：
+   - 用 `gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: track, start: "top top", end: "bottom bottom", scrub: 0.75 } })` 把全部分离元素挂在同一条时间轴上，共吃同一个进度 `p`：
+     - **相机**：`p` 从 `0 → 1` 时，镜头推近（`translateZ` / `scale`）+ 轻微俯仰；
+     - **云朵 & 远景（`z: -320 / -190px`）**：不同 Z 轴图层按各自速度向两侧散开、拉近或退场；
+     - **人物动作（`z: 0px`）**：3D 分件网格或拆成独立图层的身体、手臂、头、道具，随 `p` 推进同步完成抬手、起跳、旋转；
+     - **字体**：巨字（`transform-origin: 0% 50%` 左中锚点，**严禁中心放大导致左侧文字被 `13.9%` 侧栏裁切**）随 `p` 同步向右放大、拉开字距、后半程（`65% → 100%`）淡出，产生「镜头穿字而过」的沉浸感；
+     - **物品（`z: +110px`）**：滑板、卡片、电脑等独立物件随着 `p` 在三维空间里翻转、飞入或扇形散开。
+4. **拼图 4 · 物理前提：元素必须「分层 / 分件」**：
+   - 只有把天空、云朵、人物（甚至四肢）、字体、物品拆成独立的 DOM / Canvas / 3D 对象，同一条滚动时间轴才能同时分别改它们的坐标、旋转角度和缩放。若遇生图配额受限，可直接从 `06 §六` 收录的博物馆 CC0 名画库（The Met / AIC / Rijksmuseum）取材做背景与人物拆层。

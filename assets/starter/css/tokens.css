@@ -38,31 +38,31 @@
 }
 
 :root {
-  /* ---------- 1. 颜色：灰绿页面主底 + 米白卡片 + 墨色 + 三级灰阶 ---------- */
-  --c-page-bg:    #dcded1;  /* 浅色页面主底色（29 帧录屏实测，01 §一 / C-09） */
-  --c-card-paper: #f7f7ee;  /* 卡片与浮层纸面底色，非整页底色（C-09） */
-  --c-paper:      #f7f7ee;  /* .bg-light / .text-light — 卡片纸面、反白字 */
-  --c-ink:        #292919;  /* .bg-dark  / .text-dark   — 网页墨色、正文（严禁用于插画暗部） */
-  --c-grey-light: #dcdcd0;  /* .bg-grey-light — 分割线、边框、浅灰带 */
-  --c-grey-mid:   #909083;  /* .bg-grey-mid   — 中灰、次级信息 */
-  --c-grey-dark:  #5c5c4e;  /* .bg-grey-dark  — 深灰、链接 */
-  --c-black:      #000000;  /* body 基底（深色章节） */
-  --c-white:      #ffffff;  /* 卡片内底、播放图标 */
+  /* ---------- 1. 颜色：暗场默认 #000000 + light 浅色阅读底 #dcdcd0 + 米白卡片 + 墨色 + 双紫 UI ---------- */
+  --c-page-bg:     #dcdcd0;  /* 浅色阅读区主底色（线上 tailwind-G-N6aznT.css & Chrome CDP 真值，旧 #dcded1 为录屏压缩色偏，01 §一 / C-09 / V3.5） */
+  --c-card-paper:  #f7f7ee;  /* 卡片与浮层纸面底色，非整页底色（C-09） */
+  --c-paper:       #f7f7ee;  /* .bg-light / .text-light — 卡片纸面、反白字 */
+  --c-ink:         #292919;  /* .bg-dark  / .text-dark   — 网页墨色、正文（严禁用于插画暗部） */
+  --c-grey-light:  #dcdcd0;  /* .bg-grey-light — 分割线、边框、浅灰带（与 --c-page-bg 同源） */
+  --c-grey-mid:    #909083;  /* .bg-grey-mid   — 中灰、次级信息 */
+  --c-grey-dark:   #5c5c4e;  /* .bg-grey-dark  — 深灰、链接 */
+  --c-black:       #000000;  /* 原站 body 默认暗底（浅色阅读章由 html[data-nav-theme="light"] 覆写） */
+  --c-white:       #ffffff;  /* 卡片内底、播放图标 */
 
-  --c-paper-60:   #f7f7ee99; /* .text-light/60 — 反白 60% */
-  --c-ink-60:     #29291999; /* light 主题罗马数字 */
-  --c-ink-10:     #2929191a; /* light 主题细线 */
-  --c-ink-30:     #2929194d; /* .square-button 半透底 */
-  --c-nav-light:  #e2e2d9;   /* light 主题移动导航底 */
-  --c-accent:     #8051ff;   /* 卡片激活态按钮 */
-  --c-magenta:    #ea135e;   /* 荧光玫红：仅擦镜织物瞬间与热区悬停，实测自 01 购物袋（01 §一） */
-  --c-orbital:    #d9d9d9;   /* 轨道点光晕 rgba(217,217,217,.8) */
-  --c-focus:      #57afdf;   /* focus ring */
+  --c-paper-60:    #f7f7ee99; /* .text-light/60 — 反白 60% */
+  --c-ink-60:      #29291999; /* light 主题罗马数字 */
+  --c-ink-10:      #2929191a; /* light 主题细线 */
+  --c-ink-30:      #2929194d; /* .square-button 半透底 */
+  --c-nav-light:   #e2e2d9;   /* light 主题移动导航底 */
+  --c-accent:      #8051ff;   /* 卡片激活态按钮主紫（线上网页 UI 强调色） */
+  --c-accent-deep: #5433eb;   /* 网页 UI 深紫强调态（V3.5 源码/CDP 核验：线上网页 UI 零 #ea135e，仅 #8051ff / #5433eb） */
+  --c-orbital:     #d9d9d9;   /* 轨道点光晕 rgba(217,217,217,.8) */
+  --c-focus:       #57afdf;   /* focus ring */
 
   /* ---------- 2. 字体族分工（不要互换） ---------- */
   --f-sans:   NeueMontreal, Helvetica, Arial, sans-serif;        /* 标题 / UI */
   --f-serif:  HWCigars, Georgia, "Times New Roman", serif;      /* 叙事正文 / 罗马数字 */
-  --f-script: ImperialScript, Georgia, serif;                   /* 仅 Drop Cap 首字母 */
+  --f-script: ImperialScript, Georgia, serif;                   /* Drop Cap 首字母 & 站标花体 ai（The Renaissance Edition） */
   --f-ui:     Inter-Variable, NeueMontreal, sans-serif;          /* 卡片内小字 */
   --f-fallback: ui-sans-serif, system-ui, sans-serif;
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * verify.mjs — 对生成的新页面做静态验收（零依赖，不启浏览器 · V3.3 七条硬拦截）。
+ * verify.mjs — 对生成的新页面做静态验收（零依赖，不启浏览器 · V3.5 七条硬拦截）。
  *
  *   node scripts/verify.mjs ./assets/starter [--port 4195]
  *
  * 检查：
  *   0. 首页 200、所有根 HTML 引用的本地资源全部 200、四族字体存在
- *   1. 硬拦截 1（C-09）：css/tokens.css 必须声明 --c-page-bg: #dcded1
+ *   1. 硬拦截 1（C-09 / V3.5）：css/tokens.css 必须声明 --c-page-bg: #dcdcd0（兼容旧录屏色偏 #dcded1 并提示升级）
  *   2. 硬拦截 2（C-10）：css/tokens.css 的 --sidebar-w 必须为 13.9%（严禁 20%）
  *   3. 硬拦截 3（C-15 / C-01）：含 data-stage3d 的 HTML 内禁止 .hero__img 与 .stage3d__tone
  *   4. 硬拦截 4（V3.1 透明层真 Alpha & 临时质检图清零）：
@@ -187,16 +187,24 @@ for (const f of ["fonts/NeueMontreal-Bold.woff2", "fonts/HWCigars-Regular.woff2"
   if (r.status !== 200) issues.push(`font ${f} → ${r.status}`);
 }
 
-/* 硬拦截 1 & 2（C-09 / C-10）：校核 css/tokens.css 的主底色令牌与 13.9% 侧栏宽度 */
+/* 硬拦截 1 & 2（C-09 / V3.5 / C-10）：校核 css/tokens.css 的浅色阅读主底色令牌与 13.9% 侧栏宽度 */
 const tokensPath = path.join(ROOT, "css", "tokens.css");
+const warnings = [];
 try {
-  const tokensCss = await readFile(tokensPath, "utf8");
-  if (!/--c-page-bg\s*:\s*#dcded1\b/i.test(tokensCss)) {
-    issues.push("css/tokens.css: 缺失页面主底色令牌 --c-page-bg: #dcded1（违反 C-09）");
+  const tokensCss = stripComments(await readFile(tokensPath, "utf8"));
+  const pageBgMatches = [...tokensCss.matchAll(/--c-page-bg\s*:\s*([^;]+);/gi)];
+  const pageBgVal = pageBgMatches.length ? pageBgMatches[pageBgMatches.length - 1][1].trim().toLowerCase() : null;
+  if (pageBgVal === "#dcdcd0") {
+    /* V3.5 源码/CDP 实测真值：直接通过 */
+  } else if (pageBgVal === "#dcded1") {
+    warnings.push("css/tokens.css: --c-page-bg 仍使用旧录屏视频压缩色偏 #dcded1，建议升级为 V3.5 真值 #dcdcd0");
+  } else {
+    issues.push(`css/tokens.css: 缺失或错误声明浅色阅读主底色令牌 --c-page-bg: #dcdcd0（当前：${pageBgVal || "未定义"}，违反 C-09 / V3.5）`);
   }
-  const sbMatch = tokensCss.match(/--sidebar-w\s*:\s*([^;]+);/);
-  if (!sbMatch || sbMatch[1].trim() !== "13.9%") {
-    issues.push(`css/tokens.css: 侧栏宽度非 13.9%（当前：${sbMatch ? sbMatch[1].trim() : "未定义"}，违反 C-10）`);
+  const sbMatches = [...tokensCss.matchAll(/--sidebar-w\s*:\s*([^;]+);/gi)];
+  const sbVal = sbMatches.length ? sbMatches[sbMatches.length - 1][1].trim() : null;
+  if (sbVal !== "13.9%") {
+    issues.push(`css/tokens.css: 侧栏宽度非 13.9%（当前：${sbVal || "未定义"}，违反 C-10）`);
   }
 } catch {
   issues.push("missing css/tokens.css");
@@ -280,5 +288,6 @@ server.close();
 console.log(
   `checked html: ${htmlFiles.length}  refs: ${refs.size}  fonts: 4  alpha-pngs: ${alphaCheckedCount}  js: ${jsCheckedCount}  external: ${totalExternal}  style-guards: 7`
 );
+if (warnings.length) { console.log("VERIFY WARN\n- " + warnings.join("\n- ")); }
 if (issues.length) { console.log("VERIFY FAIL\n- " + issues.join("\n- ")); process.exit(1); }
 console.log("VERIFY PASS — 首页 200、本地资源全 200、零外联、字体齐备、七条硬拦截全通过");

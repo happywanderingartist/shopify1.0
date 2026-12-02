@@ -17,12 +17,10 @@
   will-change: opacity, clip-path;
 }
 .pd-veil--flash { background: var(--c-paper); }
-/* 织物擦镜：玫红→墨色渐变，模拟 V2 里红金丝绒扫入；
-   荧光只在这一瞬出现，符合「极小面积 + 极短时长」配额。 */
+/* 织物擦镜：深紫→墨色渐变（V3.5 源码核验：网页 UI 令牌零 #ea135e，仅用 #8051ff / #5433eb） */
 .pd-veil--wipe {
   background: linear-gradient(175deg,
-    var(--c-magenta) 0%,
-    #a31150 38%,
+    var(--c-accent-deep) 0%,
     var(--c-ink) 100%);
   clip-path: inset(0 0 100% 0);
 }

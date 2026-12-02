@@ -62,3 +62,22 @@
 - **D-03**：动效库体积预算口径 —— 全量离线打包 `25` 个 GSAP `3.15.1` 插件（`472 KB` 本地 vendor，零外链开箱即用），HTML 按需加载 `<script>`。
 - **D-04**：拉取完整素材与脚本、修完已知缺陷并跑通零依赖六重静态校验后，保持纯 Markdown 技能仓库 + 零依赖离线 starter。
 - **D-05**：`10` 条贝塞尔缓动曲线单点定义 —— 原始 `cubic-bezier(...)` 数值唯一落在 `02 §1.5`，`04 §四` 只引用 `--e-*` 变量名与运动角色。
+
+## 阶段 E · V4.0 五技能全站取证与 V4.1 灵感检索升级（已完成）
+
+- [x] **V4.0 五技能全站深度取证（2026-11-27）**：基于 `tailwind-live.css`、Chrome CDP `live-dom-probe.json`、原站 JS Bundle（Lenis + Theatre.js + Anime.js v4.3.6 + R3F）与 `01-Hero`–`06-Operations` 跨章像素指纹实测，更新 `SKILL.md` 及六份核心手册（修正浅色真值 `#dcdcd0`、默认暗底 + `light` 覆写、20/80 非对称栅格与事件穿透、跨章曝光包络 `P05_L 2.7%–8.0%` / `P50_Sat 16.7%–33.3%` / `HighSat ≤ 3.0%`）。
+- [x] **V4.0 单页实战验证（2026-12-02）**：在 `D:\AI-Data\Projects\atelier-v4-verify` 搭建 **Atelier Solis** 验证单页（3 张 V4.0 定制油画×现代高定分层素材 + 亚像素绿幕精抠 `subject-artisan.png` + 4 层 3D 舞台 + `#dcdcd0` 浅色阅读室），通过 `verify.mjs` 七重硬拦截（`VERIFY PASS`）与 CDP 无头 Chrome `1440×900` 双屏截图目检。
+- [x] **V4.1 灵感网站分类索引与分层检索工作流（2026-12-02）**：
+  - 在 `references/06-extraction-and-skills-wiring.md §五` 写入 9 大校准灵感站点索引（`GSAP Showcase` / `Motion Sites` / `Landing Love` / `Site of Sites` / `Framer Gallery` / `Awwwards` / `CSS Design Awards` / `Seesaw·SiteInspire` / `Recent Design`）及「定向搜索锁定案例 → 关键帧/结构取证 → 先出《设计方案》确认后再动工」三步工作流。
+  - 在 `SKILL.md` 升级标题至 `V4.1` 并新增 `路径 D · 检索灵感网站制订设计方案` 路由；`package.json` 升至 `4.1.0`。
+
+## 阶段 F · V4.2 复盘纠偏：昼夜与亮色自由、大屏多层分离、一章一幕舞台剧（已完成）
+
+- [x] **解除“全站必须暗色系”与“亮色局限于洋红”的过度约束**：复盘 `01-Hero`–`06-Operations` 原站实拍（白昼田园 `03-Marketing`、清朗河谷 `04-Checkout` 珊瑚红、星夜 `02-Sidekick` 紫+金、月夜 `05-Finance` 粉缎+薄荷绿+金、圆桌 `06-Operations` 群青+金），在 `SKILL.md`、`01-overturns-and-truth.md`、`03-painting-and-layers.md` 明确各章可自由切换白昼/黄昏/夜色/室内与一章一主亮色。
+- [x] **强化大屏多层真分离（牵一发而动全身）**：明确大屏舞台须将远景天穹、远山/建筑、中景陈设、主体、3D 道具、几何线框与前景遮挡拆为独立图层并共挂单一透视相机。
+- [x] **确立“一章一幕舞台剧（剧本先行 + 元素删减测试）”铁律**：在 `03 §0.0` 与 `SKILL.md §一 #4` 新增单幕舞台剧剧本与元素删减测试，彻底封杀无逻辑元素拼盘。`package.json` 升至 `4.2.0`。
+
+## 阶段 G · V4.3 滚轮即播放头时间轴与素材库联动（已完成）
+
+- [x] **滚轮即电影播放头（`04 §八`）**：固化 `300vh` Sticky 滚动轨道 + `overflow: clip` 防失效 + GSAP `ScrollTrigger scrub` 单一主时间轴同步编排全部独立图层与文字穿镜效果。
+- [x] **联动素材库索引（`06 §六`）**：收录并核验 The Met Open Access、Art Institute of Chicago (IIIF)、Rijksmuseum、Poly Haven、ambientCG、Rive Community、Codrops & Shadertoy。`package.json` 升至 `4.3.0`。

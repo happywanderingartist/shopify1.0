@@ -74,5 +74,5 @@ for (const entry of await readdir(target)) {
 
 console.log(`SCAFFOLD OK (${template}) → ${target}`);
 console.log("next:   cd <dir> && node serve.mjs   (http://127.0.0.1:4188/)");
-console.log("verify: node scripts/verify.mjs <dir>   (六重零依赖硬拦截)");
+console.log("verify: node scripts/verify.mjs <dir>   (七重零依赖硬拦截)");
 console.log("edit:   index.html SLOT blocks, css/tokens.css (--c-* 禁改 --c-page-bg 与 13.9% 侧栏), js/ambient-director.js");

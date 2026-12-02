@@ -8,25 +8,27 @@
 
 除特别标明来自 `layout.css` 或原站编译产物的项外，以下全部变量在 `assets/starter/css/tokens.css` 落地（含阶段 B 修复后的 `--c-page-bg` 与 `--sidebar-w: 13.9%`） `← tokens.css:40-162`。
 
-### 1.1 网页色板变量（`tokens.css:42-58` + 阶段 B 修正）
+### 1.1 网页色板变量（`tokens.css:42-60` + V3.5 线上 CSS/CDP 校核）
+
+**主题覆写方向（V3.5 校核）**：原站 `body` 默认采用深底 `--c-black`（`#000000`）配反白字 `--c-paper`（`#f7f7ee`）；进入浅色阅读章节时由 `html[data-nav-theme="light"]` 向下覆写为浅色阅读底 `--c-page-bg`（`#dcdcd0`）配墨色 `--c-ink`（`#292919`）。旧版记录的 `#dcded1` 系 29 帧视频录屏压缩色偏伪影；线上 `tailwind-G-N6aznT.css` 网页 UI 令牌中**零 `#ea135e`**（仅用 `#8051ff` / `#5433eb` 双紫），`#ea135e` 严格归属插画通道（`01 §一 表 1-A`） `← tailwind-G-N6aznT.css, Chrome CDP`。
 
 | CSS 变量 | 权威色值 | 语义角色 | 唯一出处 |
 |---|---|---|---|
-| `--c-page-bg` | `#dcded1` | **全站默认浅色页面主底色**（冷灰绿，阶段 B 新增，覆盖旧错的纯黑/米白底） | `← 01 §二 #7, real-page.md §一` |
-| `--c-paper`（别名 `--c-card-paper`） | `#f7f7ee` | **卡片与浮层纸面色**、深色章节反白文字（**绝非页面主底色**） | `← tokens.css:42, 01 §二 #7` |
+| `--c-black` | `#000000` | **原站 `body` 默认暗场底色**（深色章节基底，浅色章由 `html[data-nav-theme="light"]` 覆写） | `← tailwind-G-N6aznT.css, Chrome CDP` |
+| `--c-page-bg` | `#dcdcd0` | **浅色阅读区主底色**（冷灰绿，与 `--c-grey-light` 同源；旧 `#dcded1` 为录屏视频压缩色偏，V3.5 正式更正） | `← tailwind-G-N6aznT.css, Chrome CDP, 01 §二 #7` |
+| `--c-paper`（别名 `--c-card-paper`） | `#f7f7ee` | **卡片与浮层纸面色**、深色章节反白文字（**绝非浅色页面主底色**） | `← tokens.css:42, 01 §二 #7` |
 | `--c-ink` | `#292919` | **网页墨色正文与深色底块**（严禁用于生图插画暗部） | `← tokens.css:43, 01 §一` |
-| `--c-grey-light` | `#dcdcd0` | 分割线、细边框、全宽浅灰休止带（`.bg-grey-light`） | `← tokens.css:44, blueprint.md §2.1` |
+| `--c-grey-light` | `#dcdcd0` | 分割线、细边框、全宽浅灰休止带（`.bg-grey-light`），与 `--c-page-bg` 同色 | `← tokens.css:44, blueprint.md §2.1` |
 | `--c-grey-mid` | `#909083` | 次级信息、浅色态 `.davinci-lines` 线条色 | `← tokens.css:45, blueprint.md §2.1` |
 | `--c-grey-dark` | `#5c5c4e` | 深灰正文链接与辅助标注 | `← tokens.css:46, blueprint.md §2.1` |
-| `--c-black` | `#000000` | 深色章节底色基底 | `← tokens.css:47` |
 | `--c-white` | `#ffffff` | 卡片内底、播放图标、深色态侧栏链接 | `← tokens.css:48, blueprint.md §1.2` |
 | `--c-paper-60` | `#f7f7ee99` | 深色态次级字、非当前章罗马数字（`60%` 透明） | `← tokens.css:50, blueprint.md §2.1` |
 | `--c-ink-60` | `#29291999` | 浅色态侧栏罗马数字 | `← tokens.css:51, layout.css:32` |
 | `--c-ink-10` | `#2929191a` | 浅色态 1px 细分割线 | `← tokens.css:52` |
 | `--c-ink-30` | `#2929194d` | `.square-button` 半透明深底 | `← tokens.css:53` |
 | `--c-nav-light` | `#e2e2d9` | `light` 主题移动端导航条底色 | `← tokens.css:54, design-spec.md D10` |
-| `--c-accent` | `#8051ff` | 卡片激活态按钮色（网页 UI 专用，禁作插画荧光） | `← tokens.css:55, 01 §一` |
-| `--c-magenta` | `#ea135e` | 仅擦镜织物转场瞬间的玫红闪点 | `← tokens.css:56` |
+| `--c-accent` | `#8051ff` | 卡片激活态按钮主紫（网页 UI 专用，禁作插画荧光） | `← tailwind-G-N6aznT.css, tokens.css:55, 01 §一` |
+| `--c-accent-deep` | `#5433eb` | 网页 UI 深紫强调/悬停态（与 `#8051ff` 为线上 CSS 唯二强调紫；线上 UI 零 `#ea135e`） | `← tailwind-G-N6aznT.css, Chrome CDP` |
 | `--c-orbital` | `#d9d9d9` | 轨道发光点光晕基底色 | `← tokens.css:57` |
 | `--c-focus` | `#57afdf` | 键盘焦点环颜色 | `← tokens.css:58` |
 | 局部专用常量（非 `:root`） | `#303030` / `#808080` / `#7126ff` / `#1c004f` | 云卡小字（`layout.css:380`）/ 粒子端点灰（`details.js:198`）/ `sidekick.svg` 眼罩与脸部（`cinema-audit.md §2`） | `← layout.css:380, details.js:198` |
@@ -37,10 +39,10 @@
 
 | CSS 变量 | 字体族与本地文件 | 字重与 OpenType 特性 | 唯一法定用途 | 出处 |
 |---|---|---|---|---|
-| `--f-sans` | `NeueMontreal`（`NeueMontreal-Bold.woff2`） | `700`，`"liga" 1, "kern" 1`（**严禁开 `smcp`**） | 全站 `.headline-1..6` 章节巨字、`.bodycopy-1..2` 与主 UI | `← tokens.css:10-17, 61` |
-| `--f-serif` | `HWCigars`（`HWCigars-Regular.woff2`） | `400`，`"liga" 1, "dlig" 1, "kern" 1, "smcp" 1, "c2sc" 1, "case" 1` | `.narrative-1..4` 叙事导语与左侧栏罗马数字 `::after` | `← tokens.css:18-25, 62` |
-| `--f-script` | `ImperialScript`（`ImperialScript-Regular.woff2`） | `400` | **仅限** `.drop-cap::first-letter` 西文首字下沉 | `← tokens.css:26-32, 63` |
-| `--f-ui` | `Inter-Variable`（`Inter-Variable.woff2`） | 可变字重（`400/500/600/700`） | `.cloud-card__text` 卡片小字与 tooltip（`11–13px`） | `← tokens.css:33-38, 64` |
+| `--f-sans` | `NeueMontreal`（`NeueMontreal-Bold.woff2`） | `700`，`"liga" 1, "kern" 1`，`text-box: trim-both cap alphabetic`（**严禁开 `smcp`**） | 全站 `.headline-1..6` 章节巨字（`54px–220px`）、特性标题（`h2 32px`, `h4 18px`）与 `.bodycopy-1..2` | `← tailwind-live.css, tokens.css:10-17, 61` |
+| `--f-serif` | `HWCigars`（`HWCigars-Regular.woff2`） | `400`，`-0.05em`，`"liga" 1, "dlig" 1, "kern" 1, "smcp" 1, "c2sc" 1, "case" 1` | `.narrative-1..4` 社论叙事长文（`25px–48px`）与左侧栏罗马数字 `::after` | `← tailwind-live.css, tokens.css:18-25, 62` |
+| `--f-script` | `ImperialScript`（`ImperialScript-Regular.woff2`） | `400`，`text-box: trim-both cap alphabetic` | `.script-1` / `.drop-cap::first-letter` 西文首字下沉（`96px–120px`），以及 Hero/左上站标 `"The Renaissance Edition"` 中的花体 `ai` 连笔（非 `///`） | `← tailwind-live.css, tokens.css:26-32, 63, Chrome CDP` |
+| `--f-ui` | `Inter-Variable`（`Inter-Variable.woff2`） | `400`/`500`（可变字重） | 顶栏导航、微标签（`.text-label-*`, `11px–16px`）、`.cloud-card__text` 与 tooltip | `← tailwind-live.css, tokens.css:33-38, 64` |
 | `--w-normal..bold` | `400 / 500 / 600 / 700` | `--w-normal: 400`, `--w-medium: 500`, `--w-semibold: 600`, `--w-bold: 700` | 全站四档字重令牌 | `← tokens.css:68-71` |
 
 ### 1.3 12 级字阶与 Drop Cap 三档（`layout.css:158-242`）
@@ -72,7 +74,7 @@
 |---|---|---|---|
 | **基础与栅格间距** | `--sp: 1px`; `--sp-grid: 12px`; `--sp-grid-md: clamp(12px, 1vw, 16px)`; `--sp-row: 2.5rem`; `--sp-row-lg: 4rem` | 列间距 `12–16px`；行间距 `40px`（`≥1080px` 扩至 `64px`） | `← tokens.css:78-82` |
 | **常用节奏刻度** | `--sp-3/5/7/8/10/11/12/13/15/20/24/40/60/70/80/100/120/130`（均等于同名 `px`） | 封面 `py-40/130`、导语 `mb-70/40`、块 `pb-60/120/80`、卡片内距 `15px` | `← tokens.css:85-89, design-spec.md D13` |
-| **容器与分栏** | `--container: 105rem`（`1680px`）; `--cols: 12`; `--sidebar-w: 13.9%`; `--content-w: 86.1%`; `--content-max: 86.1%` | 阶段 B 已修正 `20% → 13.9%`（`1440` 视口下 `200px`）；`<769px` 为 `2` 列，`≥769px` 为 `12` 列子网格 | `← tokens.css:92-96, 01 §二 #8` |
+| **容器与分栏** | `--container: 105rem`（`1680px`）; `--cols: 12`; `--sidebar-w: 13.9%`; `--content-w: 86.1%`; `--content-max: 86.1%` | 原站 `1425px` 容器为左侧 `20%`（`285px`）固定罗马数字轨 + 右侧 `80%`（`1140px` `max-w-4/5 ml-auto`，12 列 × `80.7969px`，`gap: 64px 14.4px`），且 `<section>` 带 `pointer-events-none` 让鼠标穿透至粘性 `1440×900` WebGL 画布（前 12 幕 `text-light`，第 XII 幕 `developer` 翻转为 `text-dark`）；starter 导航文本列取 `--sidebar-w: 13.9%`（`1440` 视口约 `200px`） | `← live-dom-probe.json, tokens.css:92-96, 01 §二 #8` |
 | **媒体比例** | `--aspect-video: 16 / 9`; `--aspect-poster: 1016 / 529`; `--aspect-card: 340 / 100`（基础 `245/107`） | 全部媒体容器锁比例，绝不拉伸变形 | `← tokens.css:97-99` |
 | **圆角** | `--r-1..4`（`1/2/3/4px`）; `--r-8/10/12/14`（`8/10/12/14px`）; `--r-card: 12px`; `--r-organ: 75px 100px 100px 20px`; `--r-pill: 3.40282e38px` | 卡片 `12px`、CTA/tooltip/modal `3px`、播放键 `6px`、图标盒 `2px`、异形卡 `--r-organ` | `← tokens.css:102-112, design-spec.md D7` |
 | **阴影与层级** | `--sh-card: 3px 6px 12px rgba(0,0,0,.13)`; `--sh-orbital: 0 0 20px rgba(217,217,217,.8)`; `--z-cloud: 1`; `--z-media: 2`; `--z-play: 10`; `--z-nav: 100`; `--z-modal: 10000` | 五级 `z-index` 严格分层，导航常驻 `100` 压过正文媒体；若页面存在独立全屏浮层/弹窗且顶栏使用 `9999`，浮层必须严格大于顶栏（`≥ var(--z-modal)` 或 `12000`），防止顶栏文字透出 `← V3.3` | `← tokens.css:115-116, 157-161` |
@@ -114,8 +116,8 @@
 
 | 轨道 | 允许使用的色值 / 变量 | 严禁串用项 | 详细裁决出处 |
 |---|---|---|---|
-| **网页 UI 轨道（CSS 专属）** | 页面主底 `var(--c-page-bg)`、卡片纸面 `var(--c-paper)`、正文与深底 `var(--c-ink)`、灰阶 `var(--c-grey-light/mid/dark)`、按钮激活 `var(--c-accent)` | **严禁**把插画暗部冷青蓝拿来当网页主底色；**严禁**把 `var(--c-paper)` 当全页主底色 | `← 01 §一, §二 #7` |
-| **插画与分层图轨道（生图专属）** | 仅按冷青蓝暗部（`189°–224°`）与洋红/玫红点缀（`309°–339°`）转译为英文颜料词（见 `03 §三`） | **严禁**把 `var(--c-ink)`（橄榄褐）或 `var(--c-accent)`（电光紫）写进任何生图提示词或 3D 舞台罩染层 | `← 01 §一, audit/v3/01-conflict-rulings.md C-01, C-02` |
+| **网页 UI 轨道（CSS 专属）** | 默认暗底 `var(--c-black)`、`html[data-nav-theme="light"]` 浅色阅读底 `var(--c-page-bg)`、卡片纸面 `var(--c-paper)`、正文与深底 `var(--c-ink)`、灰阶 `var(--c-grey-light/mid/dark)`、双紫强调 `var(--c-accent)` / `var(--c-accent-deep)` | **严禁**把插画暗部冷青蓝拿来当网页主底色；**严禁**把 `var(--c-paper)` 当全页主底色；**严禁**把插画洋红（`01 §一 表 1-A`）写进网页 UI 令牌（线上 CSS 零洋红） | `← 01 §一, §二 #7, V3.5` |
+| **插画与分层图轨道（生图专属）** | 仅按冷青蓝暗部（`189°–224°`）与洋红/玫红点缀（`309°–339°`）转译为英文颜料词（见 `03 §三`） | **严禁**把 `var(--c-ink)`（橄榄褐）或 `var(--c-accent)` / `var(--c-accent-deep)`（网页电光紫）写进任何生图提示词或 3D 舞台罩染层 | `← 01 §一, audit/v3/01-conflict-rulings.md C-01, C-02` |
 
 ---
 
@@ -125,9 +127,9 @@
 
 | 页面区块 | 根容器与核心子元素类名 | 配对 `data-*`（行为见 `04 §五`） | 状态类 / 主题联动 | 出处 |
 |---|---|---|---|---|
-| **页面外壳** | `html` → `.main-wrapper.max-w-container` → `main.safe-min-h-svh`（全站默认全程静音，**严禁再放声音开关**） | `html[data-nav-theme="dark\|light"]`, `data-title-theme`, `data-sidebar-theme` | `light` 态切灰绿主底与深墨色；`dark` 态切深底反白 `← layout.css:11-36, V3.3` | `← blueprint.md §1.1, design-spec.md D10` |
-| **首屏目录卡与左侧栏** | 可选 `.toc-card[data-toc-dock]`（`340×464` 细线框）+ `aside.side-nav` → `nav` → `svg.davinci-lines` + `ol` → `li.side-nav__item` → `a.side-nav__link`（`.side-nav__label` + `.side-nav__rule` + `.side-nav__num`） | `data-toc-dock`, `data-section-name="side-nav"`, `data-initiated`, `data-scrolled`, `data-sidebar-ready`, `data-sidebar-loaded` | 滚过 `100px` 由 `card` 解锁为 `docked`；`.is-active` 加粗当前章并隐去罗马数字 `← layout.css:52-206` | `← blueprint.md §1.2, C-11` |
-| **3D 首屏舞台** | `.hero` → `.stage3d` → `.stage3d__camera` → 标准 4 层（`--bg` `.stage3d__img` / `--subject` / `--fx` / `--prop`）或 5 层剧场（`--bg` / `--mid` / `--arch` / `--subject` / `--fx` / `--fg`）+ `.stage3d__hotspot`（`.stage3d__hotspot-ring` 常态 `opacity: 0`）+ 相机外 `.stage3d__flash` | `data-stage3d`, `data-stage-mode="theater"`, `data-autoplay`, `data-dolly`, `data-drift` | **严禁**在 `.stage3d` 背景图上挂 `.hero__img` 或 `.stage3d__tone`；热区悬停才用 `var(--c-magenta)` 显露 `← stage3d.css:60-245` | `← stage3d.css, C-15, V3.1` |
+| **页面外壳** | `html` → `.main-wrapper.max-w-container` → `main.safe-min-h-svh`（全站默认全程静音，**严禁再放声音开关**） | `html[data-nav-theme="dark\|light"]`, `data-title-theme`, `data-sidebar-theme` | `body` 默认暗底反白（`--c-black` / `--c-paper`），`html[data-nav-theme="light"]` 向下覆写为浅色阅读区灰绿底（`--c-page-bg`）与深墨色（`--c-ink`） `← layout.css:11-36, V3.5` | `← blueprint.md §1.1, tailwind-G-N6aznT.css` |
+| **首屏目录卡与左侧栏** | 可选 `.toc-card[data-toc-dock]`（`340×464` 细线框）+ `aside.side-nav` → `nav` → `svg.davinci-lines` + `ol` → `li.side-nav__item` → `a.side-nav__link`（`.side-nav__label` + `.side-nav__rule` + `.side-nav__num`） | `data-toc-dock`, `data-section-name="side-nav"`, `data-initiated`, `data-scrolled`, `data-sidebar-ready`, `data-sidebar-loaded` | 滚过 `100px` 由 `card` 解锁为 `docked`；停靠激活章 `.is-active` 加粗并**保留点状虚线与罗马数字**（`Sidekick ............ I`） `← Chrome CDP, layout.css:52-206` | `← blueprint.md §1.2, C-11, V3.5` |
+| **3D 首屏舞台** | `.hero` → `.stage3d` → `.stage3d__camera` → 标准 4 层（`--bg` `.stage3d__img` / `--subject` / `--fx` / `--prop`）或 5 层剧场（`--bg` / `--mid` / `--arch` / `--subject` / `--fx` / `--fg`）+ `.stage3d__hotspot`（`.stage3d__hotspot-ring` 常态 `opacity: 0`）+ 相机外 `.stage3d__flash` | `data-stage3d`, `data-stage-mode="theater"`, `data-autoplay`, `data-dolly`, `data-drift` | **严禁**在 `.stage3d` 背景图上挂 `.hero__img` 或 `.stage3d__tone`；热区悬停用 `var(--c-accent)` 显露（网页 UI 零插画洋红） `← stage3d.css:60-245` | `← stage3d.css, C-15, V3.5` |
 | **常规章节** | `section.section`（`id="<slug>"`）→ `.chapter-cover`（`.headline-1`）+ `.narrative-1.drop-cap` + `.grid-template-with-gaps` → `article.grid-cols-subgrid` | `data-section-id`, `data-section-index`, `data-section-scope`, `data-nav-theme`, `data-transition` | 滚入视口由 `IntersectionObserver` 同步根元素主题 | `← blueprint.md §1.1, §1.3` |
 | **卡片与斥力场** | `.cloud-field` → `.cloud-card`（变体 `.cloud-card--organ`）→ `.cloud-card__inner` + `.cloud-card__text` + `.cloud-card__btn` | `data-cloud-field`, `data-cine-stagger`, `data-cine-step`（或 `data-reveal`） | `.is-active .cloud-card__btn` 切 `var(--c-accent)` | `← layout.css:364-388` |
 | **六机位重场面** | `.cine-stage` → `.cine-layer`（远/中/近三层） | `data-rig`, `data-rig-label`, `data-depth` | 独立于 `.stage3d`，二选一不混用 | `← cinema.js:14-17` |
@@ -139,13 +141,13 @@
 这三处是决定「能否直接塞进 Shopify 官网当第 14 页」的硬性视觉结构，不可凭印象自由发挥 `← 01 §二 #8, #9, real-page.md §二, §三`：
 
 ### 4.1 首屏中央 `1px` 细线框目录卡片（解锁飞向左侧栏）
-- **初始尺寸与比例**：首屏 `0–1s` 不出章节巨字，中央呈现细线框目录卡——`nav` 设 `position: absolute; top: 50%; left: 50cqw; transform: translate(-50%, -50%)`，宽度 `min(340px, calc(100vw - 24px))`，比例锁死 `aspect-ratio: 340 / 464`，内边距 `var(--sp-20)` `← blueprint.md §1.2, 01 §二 #9`。
+- **初始尺寸与比例**：首屏 `0–1s` 不出章节巨字，中央呈现细线框目录卡——`nav` 设 `position: absolute; top: 50%; left: 50cqw; transform: translate(-50%, -50%)`，宽度 `min(340px, calc(100vw - 24px))`，比例锁死 `aspect-ratio: 340 / 464`，内边距 `var(--sp-20)`；顶部与左上站标为 `"The Renaissance Edition"`，其中 `ai` 两字母采用花体 `var(--f-script)`（`ImperialScript`）连笔混排，**绝非三条斜杠 `///`** `← Chrome CDP, blueprint.md §1.2, 01 §二 #9`。
 - **线框载体**：内嵌 `<svg class="davinci-lines" viewBox="550 208 340 464">`，由 `25` 条 `path`、`4` 个 `rect`、`14` 个 `circle` 构成（`41` 处 `pathLength="1"`），外框 `<rect x="550" y="208" width="340" height="464" stroke-width="1" stroke-linecap="square">`；色值用 `currentColor` 随主题切换 `var(--c-paper)` 与 `var(--c-grey-mid)` `← cinema-audit.md §2, blueprint.md §1.2, §2.1`。
 - **解锁流转**：滚出 `100px` 阈值（`data-scrolled="true"`）后，目录卡解锁收缩并停靠左侧常驻导航栏；巨字章节封面从第二章起出现 `← 01 §二 #9, tokens.css:154`。
 
 ### 4.2 左侧 `13.9%` 罗马数字导航栏
 - **有效列宽**：`≥940px`（`global-lg`）切 `position: fixed; top: 0; bottom: 0; left: 0; z-index: var(--z-nav)`，视觉导航列宽锁定 `width: var(--sidebar-w)`（`13.9%`，`1440px` 视口下约 `200px`；`≥1280px` 贴齐 `left: calc((100% - var(--container)) / 2)`），右侧主内容区占 `86.1%`（`margin-left: auto`） `← 01 §二 #8, tokens.css:94-96, layout.css:56`。
-- **CSS 生成罗马数字与悬停虚线**：`12` 章目录（`I` 至 `XII`，`Hero` 不入列）每项设行内 `--index`，罗马数字**由 CSS `::after` 生成而非 DOM 文本**，字体 `var(--f-serif)`、`0.6875rem`；当前激活章 `.is-active` 文字加粗并隐去罗马数字；标签后挂 `1px` 虚线（`background-image: linear-gradient(270deg, currentColor 1px, transparent 1px); background-size: 3px 30%`），hover 延迟 `0.15s` 通过 `clip-path: inset(0)` 展开 `← design-spec.md D6, layout.css:31-36`。
+- **CSS 生成罗马数字与激活态虚线（V3.5 CDP 核验纠正）**：`12` 章目录（`I` 至 `XII`，`Hero` 不入列）每项设行内 `--index`，罗马数字**由 CSS 伪元素生成而非 DOM 文本**，字体 `var(--f-serif)`、`0.6875rem`；标签后挂 `1px` 点状虚线（`background-image: linear-gradient(270deg, currentColor 1px, transparent 1px); background-size: 3px 30%`），hover 延迟 `0.15s` 通过 `clip-path: inset(0)` 展开；**线上停靠态当前激活章 `.is-active` 加粗高亮并完整保留展开的点状虚线与罗马数字（如 `Sidekick ............ I`），绝不隐去罗马数字** `← Chrome CDP, design-spec.md D6, layout.css:112-114`。
 - **侧栏底脚避让红线（V3.3 新增）**：若左侧栏底部挂有绝对定位的版权区（`.side-nav__foot`），目录容器（`.side-nav__inner`）必须预留充足的底部安全内边距（如 `padding-bottom` 覆盖版权区高度再加 `24–36px`），确保在较矮视口下最后一条章节目录绝不被底脚文字遮盖重叠 `← V3.3 实战蒸馏`。
 
 ### 4.3 `50–56px` 半透明顶栏与刻意遮字构图
