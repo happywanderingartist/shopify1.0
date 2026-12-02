@@ -81,3 +81,8 @@
 
 - [x] **滚轮即电影播放头（`04 §八`）**：固化 `300vh` Sticky 滚动轨道 + `overflow: clip` 防失效 + GSAP `ScrollTrigger scrub` 单一主时间轴同步编排全部独立图层与文字穿镜效果。
 - [x] **联动素材库索引（`06 §六`）**：收录并核验 The Met Open Access、Art Institute of Chicago (IIIF)、Rijksmuseum、Poly Haven、ambientCG、Rive Community、Codrops & Shadertoy。`package.json` 升至 `4.3.0`。
+
+## 阶段 H · V4.4 世界名画典型造型再演绎与章门极简纪律（已完成）
+
+- [x] **名画人物造型再演绎工作法（`03 §0.0.1` & `SKILL.md §一 #4`）**：固化「选家喻户晓且有人物主角的名画 → 出方案必先展示原画预览 → 背景/人物/现代物件三层拆解（支持姿势重绘与 CC0 原图拆层双轨）→ 每章首屏仅留大标题+一句话+名画改造，正文全部后置」。
+- [x] **馆藏接口实测修正（`06 §六`）**：将 The Met 搜索接口更新为 `v1.1/search`，并新增 Wikimedia Commons / Wikipedia REST API 作为经典公有领域名画原图入口。`package.json` 升至 `4.4.0`。

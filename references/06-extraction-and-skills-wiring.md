@@ -170,7 +170,8 @@ node scripts/extract-tokens.mjs path/to/main.css
 
 | 类别 | 素材库名 | 授权 / 接入方式 | 在本体系中的典型用途 |
 |---|---|---|---|
-| **古典油画原稿** | **The Met Open Access API** (`collectionapi.metmuseum.org/public/collection/v1`) | CC0 公有领域，无需 API Key | 拉取 `isPublicDomain: true` 文艺复兴/巴洛克高清油画原图，做背景/人物拆层 |
+| **古典油画原稿** | **The Met Open Access API** (`collectionapi.metmuseum.org/public/collection/v1.1/search`) | CC0 公有领域，无需 API Key（`v1/search` 已退役，须用 `v1.1/search`） | 拉取 `isPublicDomain: true` 文艺复兴/巴洛克高清油画原图，做背景/人物拆层 |
+| **家喻户晓世界名画** | **Wikimedia Commons / Wikipedia REST API** (`en.wikipedia.org/api/rest_v1/page/summary/<Title>`) | 公有领域（PD-Art，1923 年前名作） | 快速拉取《蒙娜丽莎》《戴珍珠耳环的少女》《维纳斯的诞生》《雅典学院》《呐喊》等预览与原图 |
 | **古典油画（动态裁剪）** | **Art Institute of Chicago API** (`api.artic.edu/api/v1/artworks`) | CC0 + IIIF 图像服务，无需 Key | 按指定像素与区域直接裁剪公有领域名画局部（人物/建筑/静物） |
 | **北方文艺复兴名画** | **Rijksmuseum Open Data** (`rijksmuseum.nl/en/data/policy`) | CC0 公有领域（需免费注册 Key） | 获取高分辨率荷兰黄金时代肖像与静物油画 |
 | **HDRI 照明与 3D 模型** | **Poly Haven** (`polyhaven.com`) | CC0 1.0（零署名商用） | 下载 `.hdr` 摄影棚环境贴图（对标原站 `studio_small_09` 漫射照明）与 `.glb` 3D 模型 |

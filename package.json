@@ -1,8 +1,8 @@
 {
   "name": "shopify-editions-design-system",
   "private": true,
-  "version": "4.3.0",
-  "description": "Shopify Editions Winter 2026 Design System V4.3 — scroll-scrubbed master timeline, CC0 museum/3D/motion asset libraries, story-first theatrical acts, and 9-site inspiration retrieval",
+  "version": "4.4.0",
+  "description": "Shopify Editions Winter 2026 Design System V4.4 — famous masterpiece homage & subversion, minimal chapter covers, scroll-scrubbed master timeline, and CC0/Wikimedia asset libraries",
   "scripts": {
     "dev": "PORT=3000 node demo-mona-lisa/serve.mjs",
     "start": "PORT=3000 node demo-mona-lisa/serve.mjs",
